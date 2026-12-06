@@ -5,8 +5,6 @@
 
 <!-- badges: start -->
 
-[![Codecov test
-coverage](https://codecov.io/gh/stefanobarbieri4/nlar/graph/badge.svg)](https://app.codecov.io/gh/stefanobarbieri4/nlar)
 <!-- badges: end -->
 
 The goal of nlar is to …
