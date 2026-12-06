@@ -1,0 +1,17 @@
+# .github/workflows/check-pkg.yml
+image: rocker/tidyverse
+
+stages:
+  - test
+  - build
+
+test-job:
+  stage: test
+  script:
+    - R -e 'devtools::test()'
+
+build-job:
+  stage: build
+  script:
+    - R -e 'devtools::check()'
+    - R -e 'devtools::install()'
