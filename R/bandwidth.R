@@ -20,11 +20,11 @@
 #' \eqn{k_1 = 0, k_2 = n-1}, then the matrix is an upper triangular matrix,
 #' \eqn{R}. This can then be used to find an optimal solver.
 #'
-#' @returns vector. The integer values of the `lower` and `upper` bandwidth.
+#' @returns named list. The integer values of the `lower` and `upper` bandwidth.
 #'
 #' @examples
 #'
-#' mat <- Matrix::Matrix(
+#' m1 <- Matrix::Matrix(
 #'   c(
 #'     1, 2, 0,
 #'     2, -5, 6,
@@ -34,7 +34,11 @@
 #'   ncol = 3
 #' )
 #'
-#' bandwidth(mat)
+#' bandwidth(m1)
+#'
+#' m2 <- diag(1:5)
+#'
+#' bandwidth(m2)
 #'
 #' @export
 bandwidth <- function(A) {
@@ -52,7 +56,7 @@ bandwidth.sparseMatrix <- function(A) {
 
   d <- A@i + 1L - rep(seq_len(ncol(A)), diff(A@p))
 
-  c(
+  list(
     lower = max(0L, d),
     upper = max(0L, -d)
   )
@@ -65,7 +69,7 @@ bandwidth_dense <- function(A) {
   nz0 <- which(A != 0) - 1L
   d <- nz0 %% n - nz0 %/% n
 
-  c(
+  list(
     lower = max(0L, d),
     upper = max(0L, -d)
   )
