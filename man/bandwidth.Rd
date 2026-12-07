@@ -11,7 +11,7 @@ bandwidth(A)
 calculate the bandwidth.}
 }
 \value{
-vector. The integer values of the \code{lower} and \code{upper} bandwidth.
+named list. The integer values of the \code{lower} and \code{upper} bandwidth.
 }
 \description{
 Find the lower and upper bandwidth of a matrix
@@ -37,7 +37,7 @@ if \eqn{k_1 = k_2 = 0}, then the matrix is diagonal; if instead
 }
 \examples{
 
-mat <- Matrix::Matrix(
+m1 <- Matrix::Matrix(
   c(
     1, 2, 0,
     2, -5, 6,
@@ -47,6 +47,10 @@ mat <- Matrix::Matrix(
   ncol = 3
 )
 
-bandwidth(mat)
+bandwidth(m1)
+
+m2 <- diag(1:5)
+
+bandwidth(m2)
 
 }
